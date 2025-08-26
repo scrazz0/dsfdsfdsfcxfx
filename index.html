@@ -1,0 +1,70 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СКР БАРАХОЛКА</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script> <!-- Telegram Web App SDK -->
+</head>
+<body class="dark"> <!-- Default dark theme -->
+    <header>
+        <div class="logo">
+            <span class="skr">СКР</span> <span class="baraholka">БАРАХОЛКА</span>
+        </div>
+        <div class="header-controls">
+            <button id="theme-toggle">🌙</button>
+            <button id="lang-toggle">РУС</button>
+        </div>
+    </header>
+    <div class="container">
+        <nav class="sidebar">
+            <h3 data-lang="categories">Категории</h3>
+            <ul id="categories-list"></ul>
+            <button id="add-ad-btn" data-lang="add-ad">Добавить объявление</button>
+            <button id="admin-btn" data-lang="admin-panel">Админ панель</button>
+        </nav>
+        <main id="main-content">
+            <div class="filters">
+                <input type="text" id="search-input" placeholder="Поиск..." data-lang-placeholder="search">
+                <input type="number" id="min-price" placeholder="Мин цена (грн)" data-lang-placeholder="min-price">
+                <input type="number" id="max-price" placeholder="Макс цена (грн)" data-lang-placeholder="max-price">
+                <input type="text" id="city-filter" placeholder="Город" data-lang-placeholder="city">
+                <button id="apply-filters" data-lang="apply">Применить</button>
+            </div>
+            <h2 id="page-title" data-lang="main-page">Главная</h2>
+            <div id="ads-list"></div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="add-ad-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 data-lang="add-ad">Добавить объявление</h2>
+            <form id="add-ad-form">
+                <input type="text" id="ad-name" placeholder="Название" data-lang-placeholder="name" required>
+                <select id="ad-category" required>
+                    <!-- Populated dynamically -->
+                </select>
+                <input type="number" id="ad-price" placeholder="Цена (грн)" data-lang-placeholder="price" required>
+                <textarea id="ad-description" placeholder="Описание" data-lang-placeholder="description"></textarea>
+                <input type="text" id="ad-username" placeholder="Ваш Telegram username (без @)" data-lang-placeholder="username" required>
+                <input type="text" id="ad-city" placeholder="Город" data-lang-placeholder="city">
+                <button type="submit" data-lang="submit">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 data-lang="admin-panel">Админ панель</h2>
+            <input type="password" id="admin-password" placeholder="Пароль" data-lang-placeholder="password" required>
+            <button id="admin-login">Войти</button>
+            <div id="pending-ads" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
